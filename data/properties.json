@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1",
+    "title": "Modern Downtown Apartment",
+    "address": "123 Main St, City Center",
+    "price": 450000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "sqft": 1200,
+    "type": "Apartment",
+    "status": "For Sale"
+  },
+  {
+    "id": "2",
+    "title": "Suburban Family Home",
+    "address": "456 Oak Ave, Suburbia",
+    "price": 625000,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "sqft": 2400,
+    "type": "House",
+    "status": "For Sale"
+  },
+  {
+    "id": "3",
+    "title": "Luxury Penthouse",
+    "address": "789 Elite Blvd, Uptown",
+    "price": 1200000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "sqft": 1800,
+    "type": "Penthouse",
+    "status": "Sold"
+  },
+  {
+    "id": "4",
+    "title": "Cozy Studio Loft",
+    "address": "321 Artist Quarter, Downtown",
+    "price": 285000,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "sqft": 650,
+    "type": "Studio",
+    "status": "For Rent"
+  },
+  {
+    "id": "5",
+    "title": "Waterfront Condo",
+    "address": "555 Beach Dr, Waterfront",
+    "price": 750000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "sqft": 1400,
+    "type": "Condo",
+    "status": "For Sale"
+  }
+]

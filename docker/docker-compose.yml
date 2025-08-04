@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: app_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_password
+      # Optional: Set locale and encoding
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Mount the init.sql file for automatic database initialization
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # Optional: Mount additional SQL scripts (they run in alphabetical order)
+      # - ./postgres/scripts:/docker-entrypoint-initdb.d/
+    networks:
+      - app_network
+    # Optional: Add health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d app_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    container_name: app_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - app_network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  app_network:
+    driver: bridge

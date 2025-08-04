@@ -1,0 +1,96 @@
+{
+  "1": {
+    "description": "A stunning modern apartment in the heart of downtown featuring floor-to-ceiling windows, hardwood floors, and premium finishes throughout. Open-concept living space with a gourmet kitchen and in-unit laundry.",
+    "yearBuilt": 2019,
+    "lotSize": null,
+    "garage": 1,
+    "features": [
+      "Hardwood Floors",
+      "Stainless Steel Appliances",
+      "In-Unit Laundry",
+      "Balcony",
+      "Gym Access",
+      "Rooftop Deck"
+    ],
+    "images": [
+      "modern-apt-1.jpg",
+      "modern-apt-2.jpg",
+      "modern-apt-3.jpg"
+    ]
+  },
+  "2": {
+    "description": "Beautiful family home in a quiet suburban neighborhood. This well-maintained property features a spacious backyard, updated kitchen, and plenty of room for the whole family. Located in top-rated school district.",
+    "yearBuilt": 2005,
+    "lotSize": 8500,
+    "garage": 2,
+    "features": [
+      "Updated Kitchen",
+      "Fenced Backyard",
+      "Master Suite",
+      "Walk-in Closets",
+      "Central Air",
+      "Two-Car Garage"
+    ],
+    "images": [
+      "suburban-home-1.jpg",
+      "suburban-home-2.jpg",
+      "suburban-home-3.jpg"
+    ]
+  },
+  "3": {
+    "description": "Exclusive penthouse offering panoramic city views and luxury living at its finest. Features include marble countertops, wine cellar, private elevator access, and a wraparound terrace perfect for entertaining.",
+    "yearBuilt": 2020,
+    "lotSize": null,
+    "garage": 2,
+    "features": [
+      "Panoramic Views",
+      "Wine Cellar",
+      "Private Elevator",
+      "Marble Finishes",
+      "Wraparound Terrace",
+      "Concierge Service"
+    ],
+    "images": [
+      "penthouse-1.jpg",
+      "penthouse-2.jpg",
+      "penthouse-3.jpg"
+    ]
+  },
+  "4": {
+    "description": "Charming studio loft in the vibrant artist quarter. High ceilings, exposed brick walls, and large windows create an inspiring living space. Walking distance to galleries, cafes, and public transportation.",
+    "yearBuilt": 1995,
+    "lotSize": null,
+    "garage": 0,
+    "features": [
+      "High Ceilings",
+      "Exposed Brick",
+      "Large Windows",
+      "Hardwood Floors",
+      "Artist Community",
+      "Public Transport"
+    ],
+    "images": [
+      "studio-loft-1.jpg",
+      "studio-loft-2.jpg"
+    ]
+  },
+  "5": {
+    "description": "Waterfront condo with breathtaking ocean views and direct beach access. This coastal retreat features an open floor plan, premium finishes, and a private balcony overlooking the water. Resort-style amenities included.",
+    "yearBuilt": 2018,
+    "lotSize": null,
+    "garage": 1,
+    "features": [
+      "Ocean Views",
+      "Beach Access",
+      "Resort Amenities",
+      "Private Balcony",
+      "Premium Finishes",
+      "Waterfront"
+    ],
+    "images": [
+      "waterfront-condo-1.jpg",
+      "waterfront-condo-2.jpg",
+      "waterfront-condo-3.jpg"
+    ]
+  }
+}
