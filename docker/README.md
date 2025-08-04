@@ -23,13 +23,13 @@ docker/
 ### From Project Root
 ```bash
 # Start PostgreSQL + Adminer
-docker-compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml up -d
 
 # Stop all services
-docker-compose -f docker/docker-compose.yml down
+docker compose -f docker/docker-compose.yml down
 
 # Remove data volumes (fresh start)
-docker-compose -f docker/docker-compose.yml down -v
+docker compose -f docker/docker-compose.yml down -v
 ```
 
 ### From Docker Directory
@@ -37,10 +37,10 @@ docker-compose -f docker/docker-compose.yml down -v
 cd docker
 
 # Start all services
-docker-compose up -d
+docker compose up -d
 
 # Stop all services
-docker-compose down
+docker compose down
 ```
 
 ## Adminer Database Viewer

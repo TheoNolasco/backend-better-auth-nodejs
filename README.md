@@ -46,12 +46,16 @@ cp .env.example .env
 ### 3. Database Setup
 
 ```bash
-cd docker
-docker-compose up -d
+cd docker && docker compose up -d && cd ..
 # This will start PostgreSQL with the default configuration
 ```
 
-For detailed database setup instructions, see [`docker/README.md`](docker/README.md).
+Or from npm script:
+
+```bash
+npm run db:up
+```
+More commands are available in `package.json` for managing the docker setup. For detailed database setup instructions, see [`docker/README.md`](docker/README.md).
 
 ### 4. Start Development Server
 
