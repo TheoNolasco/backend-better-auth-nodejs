@@ -3,6 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "../db/schema.js";
+import { randomUUID } from "crypto";
 
 // Create database connection
 const connectionString = `postgresql://${process.env.DB_USER || 'app_user'}:${process.env.DB_PASSWORD || 'app_password'}@${process.env.DB_HOST || 'localhost'}:${process.env.DB_PORT || 5432}/${process.env.DB_NAME || 'app_db'}`;
@@ -34,7 +35,7 @@ export const auth = betterAuth({
   // },
   advanced: {
     database: {
-      generateId: () => crypto.randomUUID(), // Generate UUID for IDs
+      generateId: () => randomUUID(), // Generate UUID for IDs
     },
   },
 });

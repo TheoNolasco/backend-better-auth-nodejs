@@ -1,31 +1,21 @@
+import propertiesRoutes from './properties.js';
 import statusRoutes from './status.js';
-import { auth, requireAuth } from '../auth/auth.js';
+import { auth } from '../auth/auth.js';
 import { toNodeHandler } from 'better-auth/node';
-import { betterAuthLogging, protectedEndpointLogging } from '../utils/better-auth-logging.js';
-import { getProperties, getPropertyById } from './properties.js';
-import express from 'express';
+import { betterAuthLogging } from '../utils/better-auth-logging.js';
 
 export const initializeRoutes = (app) => {
-  // Better Auth specific logging middleware (only for auth routes)
+  // Auth routes - Better Auth requires direct app mounting (not through routers)
   app.use('/api/auth', betterAuthLogging);
-
-  // Better Auth routes - handle all auth endpoints
   app.all("/api/auth/*splat", toNodeHandler(auth));
 
-  // Protected properties endpoints with logging
-  app.get('/api/properties', protectedEndpointLogging, requireAuth, getProperties);
-  app.get('/api/properties/:id', protectedEndpointLogging, requireAuth, getPropertyById);
+  // Properties routes - using dedicated properties router
+  app.use('/api/properties', propertiesRoutes);
 
-  // Example POST route (uncomment and implement createProperty when needed)
-  // app.post('/api/properties', 
-  //   express.json({ limit: process.env.MAX_REQUEST_SIZE || '10mb' }), // JSON parsing for this route
-  //   protectedEndpointLogging, 
-  //   requireAuth, 
-  //   createProperty
-  // );
+  // Status and health routes - using dedicated status router
+  app.use('/api/status', statusRoutes);
 
-  // Health and status routes
-  app.use('/api/status', statusRoutes);  // Error handling middleware (must be after all routes)
+  // Error handling middleware (must be after all routes)
   app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).json({

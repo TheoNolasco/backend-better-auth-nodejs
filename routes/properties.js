@@ -1,6 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import express from 'express';
+import { requireAuth } from '../auth/auth.js';
+import { protectedEndpointLogging } from '../utils/better-auth-logging.js';
+
+const router = express.Router();
 
 // Get current directory for ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -20,7 +25,7 @@ const loadPropertyDetails = () => {
 };
 
 // Get all properties endpoint
-export const getProperties = async (req, res) => {
+const getProperties = async (req, res) => {
   try {
     console.log('=== PROPERTIES REQUEST ===');
     console.log('Authenticated user:', req.user.email);
@@ -50,7 +55,7 @@ export const getProperties = async (req, res) => {
 };
 
 // Get single property by ID
-export const getPropertyById = async (req, res) => {
+const getPropertyById = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -94,4 +99,42 @@ export const getPropertyById = async (req, res) => {
   }
 };
 
-export default { getProperties, getPropertyById };
+// Example createProperty function (implement when needed)
+// const createProperty = async (req, res) => {
+//   try {
+//     console.log('=== CREATE PROPERTY REQUEST ===');
+//     console.log('Authenticated user:', req.user.email);
+//     console.log('Property data:', req.body);
+//     
+//     // TODO: Implement property creation logic
+//     // This would typically involve:
+//     // 1. Validating the input data
+//     // 2. Saving to database
+//     // 3. Returning the created property
+//     
+//     res.status(501).json({
+//       error: 'Not Implemented',
+//       message: 'Property creation is not yet implemented'
+//     });
+//   } catch (error) {
+//     console.error('Error creating property:', error);
+//     res.status(500).json({
+//       error: 'Server Error',
+//       message: 'Failed to create property'
+//     });
+//   }
+// };
+
+// Properties routes with logging and authentication
+router.get('/', protectedEndpointLogging, requireAuth, getProperties);
+router.get('/:id', protectedEndpointLogging, requireAuth, getPropertyById);
+
+// Example POST route (uncomment and implement createProperty when needed)
+// router.post('/', 
+//   express.json({ limit: process.env.MAX_REQUEST_SIZE || '10mb' }), // JSON parsing for this route
+//   protectedEndpointLogging, 
+//   requireAuth, 
+//   createProperty
+// );
+
+export default router;

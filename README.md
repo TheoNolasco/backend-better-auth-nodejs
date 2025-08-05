@@ -57,6 +57,12 @@ npm run db:up
 ```
 More commands are available in `package.json` for managing the docker setup. For detailed database setup instructions, see [`docker/README.md`](docker/README.md).
 
+### Database Management
+
+The Docker setup includes **Adminer** web interface for database management at **http://localhost:8080**. 
+
+Use it to browse Better Auth tables, run queries, and debug authentication. See [`docker/README.md`](docker/README.md) for login credentials and detailed usage.
+
 ### 4. Start Development Server
 
 ```bash
@@ -89,17 +95,18 @@ The API server will be available at: http://localhost:3001
 ## API Endpoints
 
 ### Authentication
-- `POST /api/auth/sign-up` - User registration
-- `POST /api/auth/sign-in` - User login
+- `POST /api/auth/sign-up/email` - User registration
+- `POST /api/auth/sign-in/email` - User login
 - `POST /api/auth/sign-out` - User logout
-- `GET /api/auth/session` - Get current session
+- `GET /api/auth/get-session` - Get current session
 
 ### Properties (Protected)
 - `GET /api/properties` - Get all properties
 - `GET /api/properties/:id` - Get single property details
 
 ### System
-- `GET /api/status` - Health check
+- `GET /api/status/health` - Health check
+- `GET /api/status/info` - Server information
 
 ## Data Management
 
@@ -108,6 +115,36 @@ Mock data is stored in JSON files for easy management:
 - `data/property-details.json` - Detailed property information
 
 You can edit these files directly to modify the available properties without touching the code.
+
+## Testing with curl
+
+### Create a test user
+```bash
+curl -X POST http://localhost:3001/api/auth/sign-up/email \
+  -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:3000" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123",
+    "name": "Test User"
+  }'
+```
+
+### Sign in with the test user
+```bash
+curl -X POST http://localhost:3001/api/auth/sign-in/email \
+  -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:3000" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123"
+  }'
+```
+
+### Check server health
+```bash
+curl http://localhost:3001/api/status/health
+```
 
 ## Development
 
