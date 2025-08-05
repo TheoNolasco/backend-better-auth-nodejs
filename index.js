@@ -26,12 +26,8 @@ if (process.env.CORS_ENABLED === 'true') {
 // Add custom middleware to log response bodies (must be before routes)
 app.use(middlewareResponseBodyLogging);
 
-// Initialize all routes (Better Auth routes must come before express.json())
+// Initialize all routes
 initializeRoutes(app);
-
-// Apply express.json() middleware after Better Auth routes
-app.use(express.json({ limit: process.env.MAX_REQUEST_SIZE || '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: process.env.MAX_REQUEST_SIZE || '10mb' }));
 
 // Start server
 const startServer = async () => {

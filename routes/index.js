@@ -3,6 +3,7 @@ import { auth, requireAuth } from '../auth/auth.js';
 import { toNodeHandler } from 'better-auth/node';
 import { betterAuthLogging, protectedEndpointLogging } from '../utils/better-auth-logging.js';
 import { getProperties, getPropertyById } from './properties.js';
+import express from 'express';
 
 export const initializeRoutes = (app) => {
   // Better Auth specific logging middleware (only for auth routes)
@@ -14,6 +15,14 @@ export const initializeRoutes = (app) => {
   // Protected properties endpoints with logging
   app.get('/api/properties', protectedEndpointLogging, requireAuth, getProperties);
   app.get('/api/properties/:id', protectedEndpointLogging, requireAuth, getPropertyById);
+
+  // Example POST route (uncomment and implement createProperty when needed)
+  // app.post('/api/properties', 
+  //   express.json({ limit: process.env.MAX_REQUEST_SIZE || '10mb' }), // JSON parsing for this route
+  //   protectedEndpointLogging, 
+  //   requireAuth, 
+  //   createProperty
+  // );
 
   // Health and status routes
   app.use('/api/status', statusRoutes);  // Error handling middleware (must be after all routes)
